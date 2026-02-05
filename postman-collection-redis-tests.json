@@ -1,0 +1,269 @@
+{
+  "info": {
+    "name": "Sistema CAP - Redis Agent Status Tests",
+    "description": "Testes completos de Redis + Agent Status + Lead Distribution",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "agent_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Login Agente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "pm.collectionVariables.set('agent_token', response.data.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"agente@exemplo.com\",\n  \"password\": \"senha123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "2. Agente Define Status Available",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{agent_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"available\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/agents/status",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "agents", "status"]
+        }
+      }
+    },
+    {
+      "name": "3. Verificar Meu Status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{agent_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/agents/status/me",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "agents", "status", "me"]
+        }
+      }
+    },
+    {
+      "name": "4. Cadastrar Lead (API Pública - SEM TOKEN)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Maria Silva\",\n  \"email\": \"maria@exemplo.com\",\n  \"phone\": \"(11) 99999-9999\",\n  \"whatsapp\": \"(11) 99999-9999\",\n  \"source\": \"website\",\n  \"client_type\": \"person\",\n  \"message\": \"Gostaria de mais informações\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/clients/public/register",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "clients", "public", "register"]
+        }
+      }
+    },
+    {
+      "name": "5. Heartbeat (Manter Agente Online)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{agent_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/agents/status/heartbeat",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "agents", "status", "heartbeat"]
+        }
+      }
+    },
+    {
+      "name": "6. Iniciar Chamada",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{agent_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"call_id\": \"call_123456\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/agents/call/start",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "agents", "call", "start"]
+        }
+      }
+    },
+    {
+      "name": "7. Finalizar Chamada",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{agent_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/agents/call/end",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "agents", "call", "end"]
+        }
+      }
+    },
+    {
+      "name": "8. Login Admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json();",
+              "pm.collectionVariables.set('admin_token', response.data.token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@lwsistemas.com.br\",\n  \"password\": \"Admin@123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "9. Listar Agentes Online (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/agents/status/online",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "agents", "status", "online"]
+        }
+      }
+    },
+    {
+      "name": "10. Listar Agentes Disponíveis (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/agents/status/available",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "agents", "status", "available"]
+        }
+      }
+    },
+    {
+      "name": "11. Estatísticas (Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/agents/status/stats",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "agents", "status", "stats"]
+        }
+      }
+    }
+  ]
+}

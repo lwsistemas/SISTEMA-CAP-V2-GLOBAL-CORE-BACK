@@ -1,0 +1,476 @@
+{
+  "info": {
+    "name": "Sistema CAP V2 - Interactions API",
+    "description": "Collection completa para testar endpoints do Sistema de Interações",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{TOKEN}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "TOKEN",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "CLIENT_ID",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "INTERACTION_ID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Criar Interação - Ligação",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": {{CLIENT_ID}},\n  \"type\": \"call\",\n  \"direction\": \"outbound\",\n  \"subject\": \"Ligação de follow-up\",\n  \"description\": \"Cliente demonstrou interesse no plano premium\",\n  \"outcome\": \"success\",\n  \"duration\": 600,\n  \"completed_at\": \"2026-02-04T14:30:00Z\",\n  \"next_followup_at\": \"2026-02-11T10:00:00Z\",\n  \"is_private\": false,\n  \"metadata\": {\n    \"recording_url\": \"https://example.com/recording/123\",\n    \"tags\": [\"upgrade\", \"urgent\"]\n  }\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions"]
+        },
+        "description": "Cria uma nova interação do tipo ligação"
+      },
+      "response": []
+    },
+    {
+      "name": "2. Criar Interação - Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": {{CLIENT_ID}},\n  \"type\": \"email\",\n  \"direction\": \"outbound\",\n  \"subject\": \"Proposta comercial enviada\",\n  \"description\": \"Enviado PDF com proposta detalhada do plano premium\",\n  \"outcome\": \"success\",\n  \"completed_at\": \"2026-02-04T15:00:00Z\",\n  \"metadata\": {\n    \"email_subject\": \"Proposta Comercial - Plano Premium\",\n    \"attachments\": [\"proposta_v2.pdf\"],\n    \"cc\": [\"manager@example.com\"]\n  }\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions"]
+        },
+        "description": "Cria uma interação de email enviado"
+      },
+      "response": []
+    },
+    {
+      "name": "3. Criar Interação - Reunião Agendada",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": {{CLIENT_ID}},\n  \"type\": \"meeting\",\n  \"direction\": \"outbound\",\n  \"subject\": \"Reunião de apresentação do produto\",\n  \"description\": \"Demonstração completa das funcionalidades\",\n  \"scheduled_at\": \"2026-02-15T14:00:00Z\",\n  \"next_followup_at\": \"2026-02-15T14:00:00Z\",\n  \"metadata\": {\n    \"location\": \"Zoom\",\n    \"meeting_link\": \"https://zoom.us/j/123456789\",\n    \"duration_planned\": 60,\n    \"participants\": [\"João Silva\", \"Maria Santos\"]\n  }\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions"]
+        },
+        "description": "Agenda uma reunião futura"
+      },
+      "response": []
+    },
+    {
+      "name": "4. Criar Interação - WhatsApp",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": {{CLIENT_ID}},\n  \"type\": \"whatsapp\",\n  \"direction\": \"inbound\",\n  \"subject\": \"Cliente solicitou informações\",\n  \"description\": \"Cliente perguntou sobre preços e condições de pagamento\",\n  \"outcome\": \"success\",\n  \"completed_at\": \"2026-02-04T16:30:00Z\",\n  \"next_followup_at\": \"2026-02-05T09:00:00Z\",\n  \"metadata\": {\n    \"phone\": \"+5511999999999\",\n    \"message_count\": 5\n  }\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions"]
+        },
+        "description": "Registra conversa por WhatsApp"
+      },
+      "response": []
+    },
+    {
+      "name": "5. Criar Interação - Nota Interna",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": {{CLIENT_ID}},\n  \"type\": \"note\",\n  \"direction\": \"internal\",\n  \"subject\": \"Observação importante\",\n  \"description\": \"Cliente mencionou que precisa de aprovação do diretor até dia 20/02\",\n  \"is_private\": true,\n  \"metadata\": {\n    \"priority\": \"high\",\n    \"reminder_date\": \"2026-02-19T09:00:00Z\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions"]
+        },
+        "description": "Cria nota interna privada"
+      },
+      "response": []
+    },
+    {
+      "name": "6. Listar Todas Interações",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/interactions?page=1&limit=20",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "20"
+            }
+          ]
+        },
+        "description": "Lista todas as interações com paginação"
+      },
+      "response": []
+    },
+    {
+      "name": "7. Listar Interações por Cliente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/interactions?client_id={{CLIENT_ID}}&page=1&limit=50",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions"],
+          "query": [
+            {
+              "key": "client_id",
+              "value": "{{CLIENT_ID}}"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "description": "Lista interações de um cliente específico"
+      },
+      "response": []
+    },
+    {
+      "name": "8. Listar Interações por Tipo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/interactions?type=call&outcome=success",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions"],
+          "query": [
+            {
+              "key": "type",
+              "value": "call",
+              "description": "call, email, whatsapp, meeting, note, status_change, system"
+            },
+            {
+              "key": "outcome",
+              "value": "success",
+              "description": "success, no_answer, scheduled, failed, pending"
+            }
+          ]
+        },
+        "description": "Filtra interações por tipo e resultado"
+      },
+      "response": []
+    },
+    {
+      "name": "9. Listar Interações por Período",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/interactions?start_date=2026-02-01&end_date=2026-02-28",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions"],
+          "query": [
+            {
+              "key": "start_date",
+              "value": "2026-02-01"
+            },
+            {
+              "key": "end_date",
+              "value": "2026-02-28"
+            }
+          ]
+        },
+        "description": "Filtra interações por data de criação"
+      },
+      "response": []
+    },
+    {
+      "name": "10. Obter Interação por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/{{INTERACTION_ID}}",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "{{INTERACTION_ID}}"]
+        },
+        "description": "Busca uma interação específica por ID"
+      },
+      "response": []
+    },
+    {
+      "name": "11. Atualizar Interação",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subject\": \"Ligação de follow-up - Atualizado\",\n  \"description\": \"Cliente confirmou interesse e solicitou nova proposta\",\n  \"outcome\": \"success\",\n  \"completed_at\": \"2026-02-04T15:30:00Z\",\n  \"metadata\": {\n    \"tags\": [\"upgrade\", \"urgent\", \"confirmed\"],\n    \"next_steps\": [\"enviar nova proposta\", \"agendar demo\"]\n  }\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/{{INTERACTION_ID}}",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "{{INTERACTION_ID}}"]
+        },
+        "description": "Atualiza uma interação existente (apenas o criador)"
+      },
+      "response": []
+    },
+    {
+      "name": "12. Deletar Interação",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/{{INTERACTION_ID}}",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "{{INTERACTION_ID}}"]
+        },
+        "description": "Exclui (soft delete) uma interação (apenas o criador)"
+      },
+      "response": []
+    },
+    {
+      "name": "13. Mudar Status do Cliente - Lead → Contacted",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": {{CLIENT_ID}},\n  \"new_status\": \"contacted\",\n  \"notes\": \"Primeiro contato realizado via telefone\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/change-status",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "change-status"]
+        },
+        "description": "Muda status de lead para contacted (cria interação automática)"
+      },
+      "response": []
+    },
+    {
+      "name": "14. Mudar Status do Cliente - Contacted → Qualified",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": {{CLIENT_ID}},\n  \"new_status\": \"qualified\",\n  \"notes\": \"Cliente tem orçamento aprovado e interesse confirmado\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/change-status",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "change-status"]
+        },
+        "description": "Qualifica o lead"
+      },
+      "response": []
+    },
+    {
+      "name": "15. Mudar Status do Cliente - Qualified → Proposal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": {{CLIENT_ID}},\n  \"new_status\": \"proposal\",\n  \"notes\": \"Proposta comercial enviada por email\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/change-status",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "change-status"]
+        },
+        "description": "Move para fase de proposta"
+      },
+      "response": []
+    },
+    {
+      "name": "16. Mudar Status do Cliente - Proposal → Negotiation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": {{CLIENT_ID}},\n  \"new_status\": \"negotiation\",\n  \"notes\": \"Iniciada negociação de valores e condições\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/change-status",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "change-status"]
+        },
+        "description": "Inicia negociação"
+      },
+      "response": []
+    },
+    {
+      "name": "17. Mudar Status do Cliente - Negotiation → Won",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_id\": {{CLIENT_ID}},\n  \"new_status\": \"won\",\n  \"notes\": \"Cliente assinou contrato! 🎉\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/change-status",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "change-status"]
+        },
+        "description": "Marca como ganho"
+      },
+      "response": []
+    },
+    {
+      "name": "18. Listar Follow-ups Pendentes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/followups?page=1&limit=50",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "followups"],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "description": "Lista todas as interações com follow-up pendente (next_followup_at <= hoje e não completed_at)"
+      },
+      "response": []
+    },
+    {
+      "name": "19. Obter Jornada do Cliente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/client/{{CLIENT_ID}}/journey",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "client", "{{CLIENT_ID}}", "journey"]
+        },
+        "description": "Retorna histórico completo e cronológico de todas as interações do cliente"
+      },
+      "response": []
+    },
+    {
+      "name": "20. Health Check - InteractionEngine",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/interactions/health",
+          "host": ["{{BASE_URL}}"],
+          "path": ["interactions", "health"]
+        },
+        "description": "Verifica saúde das filas (Redis Bull + MySQL fallback)"
+      },
+      "response": []
+    }
+  ]
+}
